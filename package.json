@@ -1,0 +1,13 @@
+{
+  "name": "civicdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CivicDesk: Agentic AI-powered Municipal Civic Grievance Operations System (Student Prototype)",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "setup": "node scripts/setup.js",
+    "build": "npm --prefix frontend run build",
+    "eval": "node scripts/run_py.js backend/eval.py",
+    "check": "node scripts/check.js"
+  }
+}

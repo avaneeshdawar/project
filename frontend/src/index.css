@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-asphalt: #1B2632;
+  --color-asphalt-surface: #243241;
+  --color-asphalt-line: #344659;
+  --color-pavement: #EEF1F4;
+  --color-sign-blue: #1859C9;
+  --color-sign-blue-hover: #1348A6;
+  --color-marking-yellow: #FFC21A;
+  --color-priority-critical: #D7373F;
+  --color-priority-high: #E8710A;
+  --color-priority-medium: #FFC21A;
+  --color-priority-low: #64748B;
+  --color-fixed-green: #1E8A5A;
+
+  --font-display: "Overpass", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 2px solid #1859C9;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft pulse for Critical map markers (respects reduced motion) */
+@keyframes critical-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(215, 55, 63, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(215, 55, 63, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(215, 55, 63, 0); }
+}
+
+.pin-critical-pulse {
+  animation: critical-pulse 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-critical-pulse {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.road-dash {
+  background-image: repeating-linear-gradient(
+    to right,
+    #FFC21A 0px,
+    #FFC21A 14px,
+    transparent 14px,
+    transparent 26px
+  );
+}
