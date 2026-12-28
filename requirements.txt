@@ -1,6 +1,7 @@
 streamlit>=1.40
 pandas>=2.2
 pydeck>=0.9
+fastapi>=0.115
 langgraph>=1.0
 langgraph-checkpoint-postgres>=2.0
 pydantic>=2.9
